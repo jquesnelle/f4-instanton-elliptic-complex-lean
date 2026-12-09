@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: An F4-Equivariant Instanton Elliptic Symbol Complex on the Traceless Albert Representation
+  description: Constructs and proves exactness of a flat constant-coefficient F4-equivariant seven-step
+    real elliptic symbol complex on the 26-dimensional traceless Albert representation h_3^0(O) with total
+    real rank 3,148 < 4,096. Proves constant ranks (1, 25, 248) across all nonzero covectors, an explicit
+    degree-9 triality polynomial identity for the degree-2 Laplacian L_2(xi), uniform Rayleigh bounds
+    3/8 ||xi||^2 <= L_2(xi)|_(im d_1)^perp <= 7/8 ||xi||^2, and exact palindromic completion via D_3(xi)
+    = P_{q_2,q_3}(d_2 d_2^dagger).
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - math.DG
+  - math.RT
+  - math-ph
+  msc2020:
+  - 53C35
+  - 58J10
+  - 17B25
+  - 17C40
+  - 53C07
+sources:
+- title: An F4-Equivariant Instanton Elliptic Symbol Complex on the Traceless Albert Representation
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/f4_instanton_elliptic_complex
+  relationship: other
+  note: Original proof discovered and formalized autonomously by Hermes Agent (Nous Research) and verified
+    in Lean 4; the companion exposition is published in NousResearch/math-and-science.
+- title: Gauge theory in higher dimensions
+  authors:
+  - Simon K. Donaldson
+  - Richard P. Thomas
+  type: paper
+  relationship: background
+  note: Foundational higher-dimensional instanton program motivating exceptional-holonomy complexes.
+- title: A generalization of the notion of instanton
+  authors:
+  - R. Reyes Carrion
+  type: paper
+  relationship: background
+  note: Constructs the instanton deformation complex for G-structures.
+status:
+  scope: Formally proves F4InstantonComplex.main_theorem covering the graded dimensions (1, 26, 273, 1274),
+    constant ranks (1, 25, 248) for all nonzero real covectors xi, the degree-9 triality identity, uniform
+    Rayleigh bounds [3/8, 7/8], and exact palindromic seven-step completion. Eigenvalue collision strata
+    and middle-symbol order reduction from 16 to 10 are checked outside Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: F4InstantonComplex.main_theorem
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (hermes-proof-finder)
+    tool_setup: 'Autonomous two-phase proof discovery (Phase A cross-model research and adversarial manuscript
+      review; Phase B parallel Lean 4 formalization with warm Lean LSP, lake build, #print axioms, and
+      lake comparator).'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent and the open-source hermes-proof-finder
+    plugin (https://github.com/NousResearch/proof-finder). Maintained and verified by Jeffrey Quesnelle
+    (Nous Research).
+fidelity:
+  divergences: Challenge.lean defines the 52-dimensional inner-derivation subspace f_4 directly in explicit
+    real coordinates on h_3^0(O); curved-manifold realization and supplementary strata calculations are
+    outside Lean.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against Companion paper Theorem 1.1 (exactness,
+    triality identity, Rayleigh bounds, completion) was performed by Hermes Agent''s automated cross-model
+    referee, separately from (1) the automated companion manuscript review and (2) mechanical Lean 4 verification
+    (lake build, #print axioms, and six-kernel lake comparator --paranoid). No human mathematician has
+    independently audited Challenge.lean line by line against the source problem; Jeffrey Quesnelle oversaw
+    pipeline execution and repository maintenance.'
+alignment:
+  namespace: F4InstantonComplex
+  statements:
+  - source: Companion paper Theorem 1.1 (exactness, triality identity, Rayleigh bounds, completion)
+    lean: F4InstantonComplex.main_theorem
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder (Nous
+  Research).

@@ -1,0 +1,11 @@
+module
+
+public import Lemmas.FrameCubicPack
+
+@[expose] public section
+
+namespace F4InstantonComplex.FrameCert
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8192
+theorem cubic_batchH (i : Fin 4) : cubicPackTest (28+i.val) = true := by fin_cases i <;> decide +kernel
+end F4InstantonComplex.FrameCert
